@@ -1,7 +1,7 @@
 package app
 
 import (
-	"log"
+	"log/slog"
 	"net/http"
 )
 
@@ -17,7 +17,11 @@ func (a *App) Handler() http.Handler {
 		w.Header().Set("X-Robots-Tag", "noindex")
 		w.WriteHeader(http.StatusOK)
 		if _, err := w.Write([]byte("OK")); err != nil {
-			log.Printf("Failed to write response on '%s'; %v", r.URL.Path, err)
+			slog.Warn(
+				"failed to write response",
+				"path", r.URL.Path,
+				"error", err,
+			)
 		}
 	})
 
