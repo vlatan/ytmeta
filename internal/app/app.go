@@ -13,9 +13,9 @@ import (
 	"github.com/tdewolff/minify/v2/html"
 	"github.com/tdewolff/minify/v2/js"
 	"github.com/tdewolff/minify/v2/svg"
-	"github.com/vlatan/youtube-stats/internal/config"
-	"github.com/vlatan/youtube-stats/internal/limiter"
-	"github.com/vlatan/youtube-stats/internal/youtube"
+	"github.com/vlatan/ytmeta/internal/config"
+	"github.com/vlatan/ytmeta/internal/limiter"
+	"github.com/vlatan/ytmeta/internal/youtube"
 	"golang.org/x/time/rate"
 )
 

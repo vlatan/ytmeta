@@ -6,7 +6,7 @@ import (
 	"os"
 	"time"
 
-	"github.com/vlatan/youtube-stats/internal/cli"
+	"github.com/vlatan/ytmeta/internal/cli"
 )
 
 func main() {

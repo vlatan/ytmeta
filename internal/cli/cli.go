@@ -8,8 +8,8 @@ import (
 	"text/tabwriter"
 
 	"github.com/fatih/color"
-	"github.com/vlatan/youtube-stats/internal/config"
-	"github.com/vlatan/youtube-stats/internal/youtube"
+	"github.com/vlatan/ytmeta/internal/config"
+	"github.com/vlatan/ytmeta/internal/youtube"
 )
 
 const borderLen = 19

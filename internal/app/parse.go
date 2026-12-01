@@ -11,7 +11,7 @@ import (
 
 	"github.com/tdewolff/minify/v2"
 	"github.com/tdewolff/minify/v2/html"
-	"github.com/vlatan/youtube-stats/web"
+	"github.com/vlatan/ytmeta/web"
 )
 
 type fileInfo struct {

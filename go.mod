@@ -1,4 +1,4 @@
-module github.com/vlatan/youtube-stats
+module github.com/vlatan/ytmeta
 
 go 1.27
 

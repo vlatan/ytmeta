@@ -3,7 +3,7 @@ package main
 import (
 	"log"
 
-	"github.com/vlatan/youtube-stats/internal/app"
+	"github.com/vlatan/ytmeta/internal/app"
 )
 
 func main() {
