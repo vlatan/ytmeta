@@ -68,6 +68,5 @@ func (s *Service) Run(ctx context.Context) error {
 		yellow.Fprintln(w, border)
 	}
 
-	w.Flush()
-	return nil
+	return w.Flush()
 }
