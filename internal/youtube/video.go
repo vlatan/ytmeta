@@ -43,8 +43,7 @@ func (s *Service) Video(ctx context.Context, url string) (*Video, error) {
 		return nil, err
 	}
 
-	var videoList []*youtube.Video = resp.Items
-	if len(videoList) == 0 {
+	if len(resp.Items) == 0 {
 		return nil, errors.New("probably no such YouTube video")
 	}
 
