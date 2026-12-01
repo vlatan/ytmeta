@@ -1,4 +1,4 @@
-name: YouTube Stats CD
+name: YTmeta CD
 
 on:
     push: &code_changes
