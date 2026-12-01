@@ -62,10 +62,17 @@ func (s *Service) Run(ctx context.Context) error {
 		fmt.Sprint("Duration", tab, video.Duration),
 	}
 
-	yellow.Fprintln(w, border)
+	if _, err = yellow.Fprintln(w, border); err != nil {
+		return err
+	}
+
 	for _, stat := range stats {
-		fmt.Fprintln(w, stat)
-		yellow.Fprintln(w, border)
+		if _, err = fmt.Fprintln(w, stat); err != nil {
+			return err
+		}
+		if _, err = yellow.Fprintln(w, border); err != nil {
+			return err
+		}
 	}
 
 	return w.Flush()
