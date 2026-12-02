@@ -13,6 +13,7 @@ COPY cmd/ytmeta-web ./cmd/ytmeta-web
 RUN go mod download
 
 # Build
+ARG VERSION=dev
 RUN CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build \
     -ldflags "-s -w -X github.com/vlatan/ytmeta/internal/build.version=${VERSION}" \
     -o /binary ./cmd/ytmeta-web
