@@ -2,12 +2,14 @@ package cli
 
 import (
 	"context"
+	"flag"
 	"fmt"
 	"os"
 	"strings"
 	"text/tabwriter"
 
 	"github.com/fatih/color"
+	"github.com/vlatan/ytmeta/internal/build"
 	"github.com/vlatan/ytmeta/internal/config"
 	"github.com/vlatan/ytmeta/internal/youtube"
 )
@@ -16,7 +18,6 @@ const borderLen = 19
 
 type Service struct {
 	youtube *youtube.Service
-	url     string
 }
 
 func New(ctx context.Context) (*Service, error) {
@@ -31,16 +32,25 @@ func New(ctx context.Context) (*Service, error) {
 		return nil, err
 	}
 
-	if len(os.Args) != 2 {
-		return nil, fmt.Errorf("usage: %s '<youtube-url>'", os.Args[0])
-	}
-
-	return &Service{ytsvc, os.Args[1]}, nil
+	return &Service{ytsvc}, nil
 }
 
 func (s *Service) Run(ctx context.Context) error {
 
-	video, err := s.youtube.Video(ctx, s.url)
+	showVersion := flag.Bool("version", false, "print version and exit")
+	flag.Parse()
+
+	if *showVersion {
+		fmt.Println(build.Version())
+		return nil
+	}
+
+	args := flag.Args()
+	if len(args) < 1 {
+		return fmt.Errorf("usage: %s '<youtube-url>'", os.Args[0])
+	}
+
+	video, err := s.youtube.Video(ctx, args[0])
 	if err != nil {
 		return err
 	}
