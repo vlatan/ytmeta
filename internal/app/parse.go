@@ -2,7 +2,7 @@ package app
 
 import (
 	"bytes"
-	"crypto/md5"
+	"crypto/sha256"
 	"fmt"
 	"html/template"
 	"io/fs"
@@ -64,9 +64,8 @@ func parseStaticFiles(m *minify.M, dir string) (map[string]fileInfo, error) {
 		if err != nil {
 			return err
 		}
-
 		// create Etag as a hexadecimal md5 hash of the file content
-		etag := fmt.Sprintf("%x", md5.Sum(b))
+		etag := fmt.Sprintf(`"%x"`, sha256.Sum256(b))
 
 		// save all the data in the struct
 		sf[info.Name()] = fileInfo{b, mediatype, etag}
