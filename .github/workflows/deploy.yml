@@ -1,26 +1,99 @@
-name: YTmeta CD
+name: YTMeta
 
 on:
-    push: &code_changes
+    push:
         branches: [main]
-        paths:
-            - ".github/**"
-            - "cmd/**"
-            - "internal/**"
-            - "web/**"
-            - "Dockerfile"
-            - "go.mod"
-            - "go.sum"
-    pull_request: *code_changes
+        tags: ["v*"]
+    pull_request:
+        branches: [main]
 
 env:
     REGISTRY: ghcr.io
     IMAGE_NAME: ${{ github.repository }}
 
 jobs:
-    build-push:
-        if: github.event_name == 'push'
+    test:
+        name: Test
         runs-on: ubuntu-latest
+        steps:
+            - name: Checkout source code
+              uses: actions/checkout@v7
+
+            - name: Setup Go
+              uses: actions/setup-go@v7
+              with:
+                  go-version-file: "go.mod"
+                  cache: true
+
+            - name: Run tests
+              run: go test -race -coverprofile=coverage.out ./...
+
+            - name: Display coverage
+              run: go tool cover -func=coverage.out
+
+            - name: Generate coverage HTML
+              run: go tool cover -html=coverage.out -o coverage.html
+
+            - name: Upload coverage report
+              uses: actions/upload-artifact@v7
+              with:
+                  name: coverage-report
+                  path: coverage.html
+
+    lint:
+        name: Lint
+        runs-on: ubuntu-latest
+        steps:
+            - name: Checkout source code
+              uses: actions/checkout@v7
+
+            - name: Setup Go
+              uses: actions/setup-go@v7
+              with:
+                  go-version-file: "go.mod"
+                  cache: true
+
+            - name: Run linter
+              uses: golangci/golangci-lint-action@v9
+              with:
+                  version: v2.15.0
+
+    goreleaser:
+        name: Release
+        runs-on: ubuntu-latest
+        needs: [test, lint]
+        if: startsWith(github.ref, 'refs/tags/v') # run only on tag
+
+        permissions:
+            contents: write
+
+        steps:
+            - name: Checkout source code
+              uses: actions/checkout@v7
+              with:
+                  fetch-depth: 0
+
+            - name: Fetch all tags
+              run: git fetch --force --tags
+
+            - name: Setup Go
+              uses: actions/setup-go@v7
+              with:
+                  go-version-file: "go.mod"
+                  cache: false
+
+            - name: Run GoReleaser
+              uses: goreleaser/goreleaser-action@v7
+              with:
+                  args: release --clean
+              env:
+                  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+    docker:
+        name: Build/Push Docker Image
+        runs-on: ubuntu-latest
+        needs: [test, lint]
+        if: startsWith(github.ref, 'refs/tags/v') # run only on tag
 
         permissions:
             contents: read
@@ -50,8 +123,8 @@ jobs:
                   cache-to: type=gha,mode=max
 
     deploy:
-        needs: build-push
-        if: github.event_name == 'push'
+        name: Deploy to VPS
+        needs: docker
         runs-on: ubuntu-latest
 
         environment:
