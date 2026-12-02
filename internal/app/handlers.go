@@ -3,6 +3,7 @@ package app
 import (
 	"bytes"
 	"encoding/json"
+	"fmt"
 	"log"
 	"net/http"
 	"strings"
@@ -75,7 +76,7 @@ func (a *App) Static(w http.ResponseWriter, r *http.Request) {
 
 	w.Header().Set("Content-Type", fb.mediatype)
 	w.Header().Set("Cache-Control", "max-age=31536000")
-	w.Header().Set("Etag", fb.Etag)
+	w.Header().Set("Etag", fmt.Sprintf("%q", fb.Etag))
 
 	if _, err := w.Write(fb.bytes); err != nil {
 		log.Println(err)
