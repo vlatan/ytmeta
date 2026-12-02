@@ -7,13 +7,15 @@ WORKDIR /src
 COPY go.mod go.sum ./
 COPY web ./web
 COPY internal ./internal
-COPY cmd/app ./cmd/app
+COPY cmd/ytmeta-web ./cmd/ytmeta-web
 
 # Download Go modules
 RUN go mod download
 
 # Build
-RUN CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -o /binary ./cmd/app
+RUN CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build \
+    -ldflags "-s -w -X github.com/vlatan/ytmeta/internal/build.version=${VERSION}" \
+    -o /binary ./cmd/ytmeta-web
 
 # Use small image for the final stage
 FROM alpine:3.24

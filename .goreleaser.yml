@@ -14,7 +14,7 @@ builds:
       env:
           - CGO_ENABLED=0
       ldflags:
-          - -s -w -X github.com/vlatan/ytmeta/internal/version.Version={ .Version }}
+          - -s -w -X github.com/vlatan/ytmeta/internal/build.version={ .Version }}
       goos: [linux, windows, darwin]
       goarch: [arm64, amd64]
       ignore:
@@ -29,7 +29,7 @@ builds:
       env:
           - CGO_ENABLED=0
       ldflags:
-          - -s -w -X github.com/vlatan/ytmeta/internal/version.Version={ .Version }}
+          - -s -w -X github.com/vlatan/ytmeta/internal/build.version={ .Version }}
       goos: [linux, windows, darwin]
       goarch: [arm64, amd64]
       ignore:
@@ -59,7 +59,7 @@ archives:
 
     - id: web
       ids: [web]
-      name_template: "ytmeta_web_{{ .Version }}_{{ .Os }}"
+      name_template: "ytmeta-web_{{ .Version }}_{{ .Os }}"
       formats: [tar.gz]
       format_overrides:
           - goos: windows
