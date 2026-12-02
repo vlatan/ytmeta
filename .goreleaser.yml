@@ -1,0 +1,82 @@
+version: 2
+
+env:
+    - GO111MODULE=on
+
+before:
+    hooks:
+        - go mod tidy
+
+builds:
+    - id: cli
+      main: ./cmd/ytmeta
+      binary: ytmeta
+      env:
+          - CGO_ENABLED=0
+      ldflags:
+          - -s -w -X github.com/vlatan/ytmeta/internal/version.Version={ .Version }}
+      goos: [linux, windows, darwin]
+      goarch: [arm64, amd64]
+      ignore:
+          - goos: linux
+            goarch: arm64
+          - goos: windows
+            goarch: arm64
+
+    - id: web
+      main: ./cmd/ytmeta-web
+      binary: ytmeta-web
+      env:
+          - CGO_ENABLED=0
+      ldflags:
+          - -s -w -X github.com/vlatan/ytmeta/internal/version.Version={ .Version }}
+      goos: [linux, windows, darwin]
+      goarch: [arm64, amd64]
+      ignore:
+          - goos: linux
+            goarch: arm64
+          - goos: windows
+            goarch: arm64
+
+universal_binaries:
+    - id: cli
+      ids: [cli]
+      name_template: ytmeta
+      replace: true
+    - id: web
+      ids: [web]
+      name_template: ytmeta-web
+      replace: true
+
+archives:
+    - id: cli
+      ids: [cli]
+      name_template: "ytmeta_{{ .Version }}_{{ .Os }}"
+      formats: [tar.gz]
+      format_overrides:
+          - goos: windows
+            formats: [zip]
+
+    - id: web
+      ids: [web]
+      name_template: "ytmeta_web_{{ .Version }}_{{ .Os }}"
+      formats: [tar.gz]
+      format_overrides:
+          - goos: windows
+            formats: [zip]
+checksum:
+    name_template: "checksums.txt"
+
+release:
+    prerelease: auto
+
+snapshot:
+    version_template: "{{ incpatch .Version }}-next"
+
+changelog:
+    sort: asc
+    filters:
+        exclude:
+            - "^docs:"
+            - "^test:"
+            - "^chore:"
