@@ -236,6 +236,14 @@ table.table-container #tableValue {
     content: "scale: " attr(data-scale);
 }
 
+#svgContainer::before {
+    position: absolute;
+    font-size: 0.75rem;
+    right: 10px;
+    bottom: 5px;
+    content: attr(data-version);
+}
+
 path {
     fill: var(--border-color);
     stroke: hsl(0, 0%, 30%);

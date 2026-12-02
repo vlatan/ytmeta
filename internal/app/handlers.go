@@ -6,16 +6,19 @@ import (
 	"log"
 	"net/http"
 	"strings"
+
+	"github.com/vlatan/ytmeta/internal/build"
 )
 
 type htmlData struct {
 	StaticFiles map[string]fileInfo
+	Version     string
 }
 
 // Handle GET request from the caller
 func (a *App) Get(w http.ResponseWriter, r *http.Request) {
 
-	data := htmlData{a.static}
+	data := htmlData{a.static, build.Version()}
 
 	var buf bytes.Buffer
 	if err := a.tmpl.ExecuteTemplate(&buf, "index.html", data); err != nil {
