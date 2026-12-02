@@ -117,7 +117,10 @@ func parseTemplates(
 			return nil, err
 		}
 
-		tmpl.Parse(string(mb))
+		if _, err := tmpl.Parse(string(mb)); err != nil {
+			return nil, err
+		}
 	}
+
 	return tmpl, nil
 }
