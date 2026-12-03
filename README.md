@@ -32,7 +32,7 @@ go install github.com/vlatan/ytmeta/cmd/ytmeta-web@latest
 
 ```
 
-### Docker Image (web app)
+### Docker Image (Web App)
 
 ```sh
 docker pull ghcr.io/vlatan/ytmeta:latest
@@ -63,7 +63,7 @@ Configuration
 -------------
 
 - Export the environment variables defined in [example.env](example.env) before running any of the binaries.
-- To run the WEB app using Docker you can supply them inline or by using an `.env` file, like in the example above.
+- To run the web app using Docker you can supply them inline or by using an `.env` file, like in the example above.
 
 License
 -------
