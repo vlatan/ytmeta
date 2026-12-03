@@ -1,4 +1,4 @@
-name: YTMeta
+name: CI/CD
 
 on:
     push:
