@@ -1,7 +1,7 @@
 YTmeta
 ======
 
-CL and WEB interface for getting usefull metadata about a given YouTube video.
+CL and WEB interface for getting useful metadata about a given YouTube video.
 
 Features
 --------
