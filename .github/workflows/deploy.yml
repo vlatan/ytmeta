@@ -152,9 +152,16 @@ jobs:
                   script: |
                       set -e
 
+                      IMAGE=${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
+                      FILE=${{ secrets.COMPOSE_FILE }}
+
+                      # Fail loudly if compose doesn't reference the image we just pushed
+                      docker compose -f $FILE config --images | grep -qE "^${IMAGE}(:|$)" \
+                      || { echo "Compose file does not use $IMAGE"; exit 1; }
+
                       # Pull fresh image
-                      docker pull ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
+                      docker pull $IMAGE
 
                       # Recreate the service
-                      docker compose -f ${{ secrets.COMPOSE_FILE }} \
+                      docker compose -f $FILE \
                       up --detach --remove-orphans ${{ secrets.SERVICE_NAME }}
